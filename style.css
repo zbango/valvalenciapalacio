@@ -163,6 +163,10 @@ footer .small{justify-content:center}
 .big:hover svg{transform:rotate(45deg)}
 .end{border-top:1px solid #ffffff7d;padding-top:24px}
 .end span{font-size:14px}
+.credit{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:.36em;color:var(--paper);font-size:14px;text-shadow:0 1px 5px #001848a8}
+.credit strong{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:currentColor}
+.credit svg{width:1.05em}
+.credit:hover,.credit:focus-visible{color:var(--sun)}
 /* Reproductor y solicitud */
 body:has(dialog[open]){overflow:hidden}
 dialog{color:var(--paper);border:none;padding:0;background:transparent;max-width:100vw;max-height:100dvh}

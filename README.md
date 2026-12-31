@@ -33,5 +33,5 @@ La cotización solo prepara texto en el navegador. La persona que consulta decid
 
 ## Material
 
-Las imágenes de Val proceden de su [portafolio de referencia](https://rutaexpress.my.canva.site/portafolio-ugc-val-valencia-palacio/). Esta edición incluye música instrumental original y dos cielos generados para la portada. Para incorporar las voces, sustituye los videos numerados del 0 al 9 por los correspondientes originales con audio, actualiza las duraciones y ajusta las etiquetas de audio. Verifica los permisos de uso antes de lanzar el sitio.
+Las imágenes de Val proceden de su [portafolio de referencia](https://rutaexpress.my.canva.site/portafolio-ugc-val-valencia-palacio/). Los diez videos de la galería conservan el audio de las piezas de Canva. El reel y la música de fondo usan la instrumental de Cielo. Los dos cielos se generaron para la portada. Verifica los permisos de uso antes de lanzar el sitio.
 

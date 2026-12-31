@@ -1,0 +1,431 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Val Valencia Palacio • Creadora UGC en Cali</title>
+<style>
+@font-face{font-family:Moda;src:url(media/bodoni-moda.ttf)}
+@font-face{font-family:DM;src:url(media/dm-sans.ttf)}
+@font-face{font-family:Ink;src:url(media/caveat.ttf)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;--pink:#ffbdd4;--hot:#b80048;--ink:#25121c;background:#fff7f2;color:var(--ink);font:17px DM,Arial,sans-serif}body,h1,h2,p,figure{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,textarea,select{background:none;border:none;font:inherit;padding:0}a,button{transition:transform .3s,background .3s}button:hover,.pill:hover{transform:translateY(-3px)}:focus-visible{outline:4px solid #4778ff;outline-offset:4px}
+header,nav,.row,.pill,footer,.tabs{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{position:absolute;top:0;left:5%;width:90%;height:94px;z-index:5;border-bottom:1px solid #32132145;font-size:15px}nav{gap:3vw}nav a:hover,footer a:hover{text-decoration:underline}.logo{font:46px/.9 Moda;letter-spacing:-.24em;padding-right:.28em}.logo i{color:var(--hot);margin-left:.12em}.pill{border-radius:100px;background:var(--ink);color:white;padding:16px 26px;gap:24px;font-size:16px;display:inline-flex}.pill b{font:22px/1 Arial}header .pill{padding:13px 22px;font-size:15px}.stage{height:160svh;min-height:990px;background:linear-gradient(115deg,#ffe3e6,#ffbdd5 70%,#ffabc5)}.cover{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;perspective:1300px;background:radial-gradient(ellipse at 72% 52%,#fff8db88,transparent 42%)}.copy{position:absolute;left:6%;top:53%;transform:translateY(-50%);z-index:2}.micro{font:bold 12px DM;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.micro:before{content:"";width:8px;height:8px;background:var(--hot);border-radius:50%}
+h1{font:400 min(12.2vw,18vh)/.87 Moda;letter-spacing:-.09em;margin:3.5vh 0 0 -.045em}h1 span{display:block}h1 em{font:400 .76em/.7 Ink;color:var(--hot);letter-spacing:-.06em;display:block;transform:rotate(-9deg);width:max-content;margin:-.15em 0 0 1.29em}.copy p{margin:5vh 0 2.7vh;line-height:1.4;font-size:clamp(17px,1.42vw,25px)}.copy .pill{background:var(--hot)}
+.scene{position:absolute;left:72%;bottom:0;height:100%;width:0;transform-style:preserve-3d}.portrait{position:absolute;height:min(99vh,74vw);bottom:-12%;left:50%;transform:translateX(-50%);filter:drop-shadow(8px 6px 16px #a9495818)}.orbit{position:absolute;width:57vw;height:23vw;bottom:22%;border:1.5px solid #fff9ef;border-radius:50%;transform:translateX(-50%) rotate(-32deg) rotateX(14deg)}.orbit.two{transform:translateX(-50%) rotate(-40deg) rotateX(24deg);opacity:.65}
+.gem{position:absolute;pointer-events:none;filter:drop-shadow(4px 12px 10px #ab135534);animation:float 6s ease-in-out infinite alternate}.g1{width:10vw;left:44%;top:19%;rotate:-13deg}.g2{width:13vw;right:1%;bottom:11%;rotate:14deg;animation-delay:-4s}.g3{width:4vw;right:9%;top:19%;rotate:9deg;animation-delay:-2s}@keyframes float{to{transform:translateY(-15px) rotateY(29deg) rotateZ(12deg)}}
+.badge{position:absolute;left:46%;bottom:12%;width:clamp(105px,10vw,170px);aspect-ratio:1;border-radius:50%;background:#edff97;color:#211422;box-shadow:0 12px 36px #65001922;z-index:3}.badge svg{width:100%;position:absolute;inset:0;animation:spin 24s linear infinite}.badge span{font-size:2em;margin-left:5%}@keyframes spin{to{transform:rotate(360deg)}}.meta{position:absolute;bottom:4%;left:6%;font:12px monospace;letter-spacing:.12em}.fan{position:absolute;inset:0;pointer-events:none;perspective:1250px}.fan img{position:absolute;top:48%;left:50%;height:min(54vh,34vw);aspect-ratio:.7;object-fit:cover;border:9px solid #fffaf4;box-shadow:0 22px 55px #52172f44;opacity:0}.caption{position:absolute;top:86%;width:100%;text-align:center;font:4vw Ink;opacity:0}
+section,footer{padding:7vw 6%}h2{font:400 clamp(54px,7vw,140px)/1.08 Moda;letter-spacing:-.075em;margin:20px 0 30px}h2 i{font:1.06em Ink;color:var(--hot)}.tabs{gap:4px;border-radius:60px;padding:4px;border:1px solid #36162255}.tabs button{padding:11px 19px;border-radius:60px}.tabs [aria-pressed=true]{background:var(--ink);color:white}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2vw 1vw;margin:34px auto}.card{text-align:left;min-width:0}.still{display:block;aspect-ratio:9/15;overflow:hidden;position:relative;border-radius:13px;background:#efdbdc;margin-bottom:10px}.still img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover img{transform:scale(1.08)}.still b{position:absolute;bottom:12px;left:12px;background:white;display:grid;place-items:center;width:42px;height:42px;border-radius:100%;font:17px Arial}.note{font-size:15px}.note a{text-decoration:underline}.bio{display:grid;grid-template-columns:1fr 1.15fr;gap:9vw;align-items:center;background:var(--ink);color:#fff7f2}.bio img{width:100%;max-height:680px;object-fit:cover;border-radius:50% 50% 0 0;object-position:center 30%}.bio i,.bio .micro{color:var(--pink)}.bio p{font-size:clamp(18px,1.6vw,30px);line-height:1.5;max-width:40ch}.bio ul{list-style:none;padding:0;margin-top:40px}.bio li{padding:13px 0;border-top:1px solid #fff5;display:flex;gap:20px}.bio li span{font:15px monospace;color:var(--pink)}
+#cotizar{background:#ffd6e1;display:grid;grid-template-columns: .9fr 1fr;gap:6vw}form{display:grid;grid-template-columns:1fr 1fr;gap:22px}label{font-size:15px}input,select,textarea{display:block;padding:12px;width:100%;margin-top:7px;background:#fff8;border-radius:9px;color:inherit;font-size:16px}textarea{resize:vertical;min-height:90px}.wide{grid-column:1/-1}form .pill{justify-self:start}footer{padding-block:35px;flex-wrap:wrap}dialog{padding:0;color:white;background:#21151d;border:none;border-radius:16px;width:min(440px,94vw)}dialog::backdrop{background:#1b0b15df;backdrop-filter:blur(9px)}dialog .row{padding:12px 18px}dialog button{font:27px Arial;min-width:40px;min-height:40px}dialog img,video{display:block;width:100%;height:calc(95svh - 140px);max-height:780px;object-fit:contain;background:black}body:has(dialog[open]){overflow:hidden}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.bio,#cotizar{gap:5vw}.copy p{max-width:38vw}.portrait{height:min(90vh,84vw);bottom:-7%}}
+@media(max-width:740px){header{height:67px}.logo{font-size:37px}nav{display:none}header .pill{padding:10px 16px;font-size:14px}.stage{min-height:1090px}.cover{min-height:690px}.copy{top:90px;transform:none;left:6%}.micro{font-size:10px}h1{font-size:min(20vw,10.5svh);margin-top:16px}h1 em{margin-left:1.48em}.copy p{margin:24px 0 15px;font-size:15px;max-width:47vw}.copy .pill{font-size:14px;padding:13px 17px;gap:12px}.scene{left:64%}.portrait{height:min(70svh,145vw);bottom:-6%}.orbit{width:123vw;height:46vw;bottom:16%}.g1{width:17vw;left:73%;top:18%}.g2{width:23vw;right:-3%;bottom:7%}.g3{top:64%;right:74%;width:8vw}.badge{left:7%;bottom:9%;width:92px}.meta{display:none}.fan img{height:40vh;border-width:5px}.caption{font-size:8vw;top:80%}section{padding-block:60px}.grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}.card{font-size:14px}.bio,#cotizar{grid-template-columns:1fr;gap:35px}.bio img{width:75%;margin:auto}.work .row{align-items:start;flex-direction:column}.tabs button{font-size:15px}.note,footer{font-size:14px}form{gap:14px}form label{min-width:0}footer{gap:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.stage{height:auto;min-height:0}.cover{position:relative}.fan,.caption{display:none}}
+
+.arr{display:inline-block;height:.62em;width:.62em;position:relative;border-top:1.7px solid;border-right:1.7px solid;margin:0 .15em}
+.arr:after{content:"";position:absolute;width:140%;height:1.7px;background:currentColor;right:0;top:-1px;transform-origin:right center;transform:rotate(-45deg)}
+.play{display:inline-block;border-left:.75em solid currentColor;border-top:.48em solid transparent;border-bottom:.48em solid transparent;vertical-align:middle}
+@media(min-width:741px) and (max-aspect-ratio:1/1){.portrait{height:79vh;bottom:-6%}.scene{left:76%}.copy{top:46%}.g1{top:16%}.badge{left:36%}}
+@media(max-width:740px) and (max-height:760px){.portrait{bottom:-12%}.copy{top:81px}.copy p{margin-top:18px}.scene{left:69%}}
+@media(min-width:460px) and (max-width:740px){.scene{left:72%}.portrait{bottom:-10%}}
+@media(min-width:1000px){.portrait{height:min(104vh,78vw);bottom:-16%}}
+
+#music{display:flex;align-items:center;gap:8px;border:1px solid #25121c55;background:#fff5f6;color:#25121c;font-size:14px;padding:11px 16px;border-radius:48px}
+#music[aria-pressed=true]{background:#edff97}
+#music svg{width:19px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#music[aria-pressed=false] svg{transform:scaleY(.45)}
+@media(max-width:740px){#music{font-size:12px;padding:10px;gap:5px}header .pill{font-size:12px;padding:11px;gap:8px}}
+@media(max-width:370px){#music{font-size:0;gap:0}}
+</style>
+<body id="inicio">
+<header><a class="logo" href="#inicio" aria-label="Val Valencia, inicio">VV<i>.</i></a><nav><a href="#trabajo">Portafolio</a><a href="#val">Sobre mí</a><a href="#servicios">Servicios</a></nav><audio loop preload="none" src="media/val.m4a"></audio><button id="music" aria-label="Música de fondo" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4M6 4v12M10 1v18M14 5v10M18 7v6"/></svg><span>Música</span></button><a class="pill" href="#cotizar">Cotizar proyecto <b><i class="arr"></i></b></a></header>
+<main><div class="stage"><div class="cover">
+<div class="scene"><div class="orbit"></div><div class="orbit two"></div><img class="portrait" alt="Val Valencia Palacio" src="media/60.png"></div>
+<div class="copy"><div class="micro">Creadora UGC &nbsp; / &nbsp; Cali, Colombia</div><h1>Val <span>Valencia</span> <em>Palacio</em></h1><p>Comunicadora y periodista.<br>Tu marca, contada en primera persona.</p><a href="#trabajo" class="pill">Ver portafolio <b>↓</b></a></div>
+<canvas class="gem g1"></canvas><canvas class="gem g2"></canvas><canvas class="gem g3"></canvas>
+<button class="badge" aria-label="Reproducir video destacado"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs><text font-size="11" font-weight="bold" letter-spacing="2.15"><textPath href="#ring" textLength="281">VER VIDEO ✦ VER VIDEO ✦ VER VIDEO ✦ </textPath></text></svg><span class="play"></span></button><div class="meta">01 — 03 &nbsp; / &nbsp; PORTADA</div>
+<div class="fan" aria-hidden="true"><img alt="" src="media/12.jpg"><img alt="" src="media/41.jpg"><img alt="" src="media/16.jpg"></div><div class="caption">De Cali, con amor.</div>
+</div></div>
+<section class="work" id="trabajo"><div class="micro">02 / Portafolio</div><div class="row"><h2>En <i>acción</i></h2><div class="tabs"><button aria-pressed="true">Videos (10)</button><button aria-pressed="false">Fotos (8)</button></div></div><div class="grid"></div><p class="note">Esta edición tiene música instrumental. Para escuchar el audio original, visita Canva. <a href="https://rutaexpress.my.canva.site/portafolio-ugc-val-valencia-palacio/" target="_blank" rel="noopener">Ver el portafolio original <i class="arr"></i></a></p></section>
+<section class="bio" id="val"><img src="media/21.jpg" alt="Val frente a la cámara con su celular"><div><div class="micro">03 / Sobre mí</div><h2>Soy <i>Val.</i></h2><p>Soy comunicadora y periodista de Cali. Llevo más de cuatro años creando contenido. Me gusta mostrar lo que pasa cuando pruebo algo por primera vez, desde abrir la caja hasta contar qué me sorprendió.</p><ul id="servicios" aria-label="Servicios"><li><span>01</span>Videos UGC</li><li><span>02</span>Unboxings y reseñas</li><li><span>03</span>Presentación en cámara</li><li><span>04</span>Fotografía</li></ul></div></section>
+<section id="cotizar"><div><div class="micro">Cotización</div><h2>¿Creamos <i>juntos?</i></h2><p>Prepara tu solicitud, copia el texto y envíamelo por <a href="https://www.instagram.com/valvalenciapalacio/" target="_blank" rel="noopener"><u>Instagram <i class="arr"></i></u></a>. Nada se envía automáticamente.</p></div>
+<form><label class="wide">Tu marca<input name="marca" required maxlength="100" pattern=".*\S.*" placeholder="Nombre de la marca"></label><label>Servicio<select name="servicio"><option>Video UGC</option><option>Unboxing</option><option>Reseña</option><option>Presentación</option><option>Fotografía</option><option>Varios formatos</option></select></label><label>Cantidad de piezas<input type="number" name="piezas" value="1" min="1" required></label><label>Uso<select name="uso"><option>Redes orgánicas</option><option>Publicidad paga</option><option>Ambos</option></select></label><label>Fecha deseada<input type="date" name="fecha"></label><label class="wide">Detalles de la campaña<textarea name="idea" placeholder="Producto, objetivo, presupuesto, tiempo de uso…"></textarea></label><button class="pill wide">Preparar solicitud <b><i class="arr"></i></b></button><div hidden class="wide" id="result"><label>Tu solicitud<textarea readonly rows="6"></textarea></label><br><button type="button" class="pill">Copiar texto</button> <span role="status"></span></div></form></section></main>
+<footer><a href="#inicio" class="logo" aria-label="Subir al inicio">VV<i>.</i></a><a href="https://www.instagram.com/valvalenciapalacio/" target="_blank" rel="noopener">Instagram <i class="arr"></i></a><a href="https://www.tiktok.com/@val.valenciapalacio" target="_blank" rel="noopener">TikTok <i class="arr"></i></a><a href="#inicio">Inicio ↑</a></footer>
+<dialog aria-label="Visor de portafolio"><div class="row"><strong></strong><button aria-label="Cerrar">×</button></div><figure></figure><div class="row"><button aria-label="Anterior">←</button><span></span><button aria-label="Siguiente">→</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const movies=["media/0.mp4","media/1.mp4","media/2.mp4","media/3.mp4","media/4.mp4","media/5.mp4","media/6.mp4","media/7.mp4","media/8.mp4","media/9.mp4"], posters=["media/0.jpg","media/1.jpg","media/2.jpg","media/3.jpg","media/4.jpg","media/5.jpg","media/6.jpg","media/7.jpg","media/8.jpg","media/9.jpg"], photos=["media/16.jpg","media/41.jpg","media/47.jpg","media/12.jpg","media/53.jpg","media/23.jpg","media/44.jpg","media/21.jpg"]
+const names=[['Desde el carro','Un día al aire libre','En la terraza','Entre amigos','Sunset','En el supermercado','Bienvenida','Un helado rosa','LaSkin','Val y su gato'],['Hora del helado','Belleza en rosa','Con mi gato','Sol en el balcón','Una pausa dulce','Una noche fuera','Vista a la ciudad','Detrás del celular']]
+let mode=0,index=0,kind=0
+const dialog=$('dialog'),frame=$('figure')
+function grid(n){
+ mode=n
+ all('.tabs button').forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
+ $('.grid').replaceChildren(...(n?photos:posters).map((url,i)=>{
+ let b=document.createElement('button')
+ b.className='card'
+ b.innerHTML='<span class="still"><img alt=""><b aria-hidden="true">'+(n?'<i class="arr"></i>':'<i class="play"></i>')+'</b></span>'+names[n][i]
+ b.querySelector('img').src=url
+ b.onclick=()=>show(n,i)
+ return b}))
+}
+all('.tabs button').forEach((b,i)=>b.onclick=()=>grid(i))
+grid(0)
+const music=$('audio'),toggle=$('#music')
+music.volume=.55
+let enabled=false
+function soundtrack(){
+ toggle.setAttribute('aria-pressed',enabled)
+ toggle.querySelector('span').textContent=enabled?'Pausar':'Música'
+ if(enabled && !dialog.open)music.play().catch(()=>{if(!dialog.open&&enabled){enabled=false;soundtrack()}})
+ else music.pause()
+}
+toggle.onclick=()=>{enabled=!enabled;soundtrack()}
+function clearFrame(){let v=$('video');if(v){v.pause();v.removeAttribute('src');v.load()}frame.replaceChildren()}
+function show(n,i){
+ clearFrame()
+ kind=n
+ const count=names[n].length
+ index=(i+count)%count
+ $('dialog strong').textContent=names[n][index]
+ $('dialog span').textContent=(index+1)+' / '+count
+ const el=document.createElement(n?'img':'video')
+ if(n){el.alt=names[n][index];el.src=photos[index]}
+ else{el.controls=true;el.playsInline=true;el.poster=posters[index];el.src=movies[index];el.setAttribute('aria-label',names[n][index]+' · música instrumental')}
+ frame.append(el)
+ music.pause();if(!dialog.open)dialog.showModal()
+ if(!n)el.play().catch(()=>{})
+}
+$('.badge').onclick=()=>show(0,9)
+let [closeBtn,prev,next]=all('dialog button')
+closeBtn.onclick=()=>dialog.close()
+prev.onclick=()=>show(kind,index-1)
+next.onclick=()=>show(kind,index+1)
+dialog.onclose=()=>{clearFrame();soundtrack()}
+dialog.onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()}
+const form=$('form'),result=$('#result'),out=$('#result textarea'),statusLine=$('[role=status]')
+form.oninput=()=>{result.hidden=true;statusLine.textContent=''}
+form.onsubmit=e=>{
+ e.preventDefault()
+ let d=Object.fromEntries(new FormData(form))
+ out.value=['Hola, Val. Soy de '+d.marca.trim()+'. ¿Me puedes cotizar este proyecto?',d.servicio+' · '+d.piezas+' pieza(s)','Uso: '+d.uso,'Entrega: '+(d.fecha?d.fecha.split('-').reverse().join('/'):'por definir'),d.idea.trim(),'¡Gracias!'].filter(Boolean).join('\n')
+ result.hidden=false;out.focus()
+}
+$('#result button').onclick=async()=>{out.select();try{await navigator.clipboard.writeText(out.value);statusLine.textContent='Texto copiado'}catch{statusLine.textContent=document.execCommand('copy')?'Texto copiado':'Selecciona y copia el texto.'}}
+// Superficie estrellada con reflejos calculados a partir de la normal local
+function jewel(){
+ const [first,...rest]=all('canvas'),size=340
+ first.width=first.height=size
+ const c=first.getContext('2d'),img=c.createImageData(size,size)
+ const h=(x,y)=>Math.sqrt(Math.max(0,1-x*x-y*y-14*Math.abs(x*y)**1.22))
+ for(let i=0;i<size*size;i++){
+ const x=2*(i%size)/size-1,y=2*Math.floor(i/size)/size-1,z=h(x,y)
+ if(!z)continue
+ let a=50*(h(x-.004,y)-h(x+.004,y)),b=50*(h(x,y-.004)-h(x,y+.004)),l=Math.hypot(a,b,1)
+ let t=(a*.54+b*.85)/l,s=Math.exp(-((t+.52)**2)*140)+.8*Math.exp(-((t-.71)**2)*200),light=.54+.36*Math.cos(t*6+1)+.13*Math.sin(16*t)+s
+ img.data.set([120+180*light+80*s,2+65*light+180*s,60+100*light+120*s,255],4*i)
+ }
+ c.putImageData(img,0,0)
+ rest.forEach(k=>{k.width=k.height=size;k.getContext('2d').drawImage(first,0,0)})
+}
+jewel()
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),stage=$('.stage'),scene=$('.scene'),cover=$('.cover'),cards=all('.fan img'),front=all('.copy,.badge,.meta,.gem'),clamp=x=>Math.max(0,Math.min(1,x))
+let x=0,y=0,queued=false
+function render(){
+ queued=false
+ const p=reduce.matches?0:clamp(scrollY/Math.max(1,stage.offsetHeight-cover.offsetHeight)),q=clamp((p-.18)/.82)
+ const fade=clamp(1-p*1.8)
+ front.forEach(a=>{a.style.opacity=fade;a.style.visibility=fade?'visible':'hidden'})
+ scene.style.opacity=fade
+ scene.style.transform='translate3d('+x*13+'px,'+y*7+'px,'+(-380*p)+'px) rotateY('+(x*8-p*65)+'deg)'
+ cards.forEach((a,i)=>{
+ const d=i===2?0:i?1:-1
+ a.style.opacity=clamp(q*3)
+ a.style.transform='translate(-50%,-50%) translate3d('+(d*q*(innerWidth<740?29:22))+'vw,'+(45*(1-q)+Math.abs(d)*4)+'vh,'+(-500*(1-q)-Math.abs(d)*90)+'px) rotateY('+(d*-28*q+60*(1-q)+x*6)+'deg) rotateZ('+(d*12*q-3)+'deg)'
+ })
+ $('.caption').style.opacity=q
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule)
+reduce.onchange=()=>{x=y=0;schedule()}
+cover.onpointermove=e=>{if(!reduce.matches&&e.pointerType==='mouse'){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5;schedule()}}
+cover.onpointerleave=()=>{x=y=0;schedule()}
+render()
+</script>
+<!--
+Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org/
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--></body></html>

@@ -1,6 +1,6 @@
 # Val Valencia Palacio · Cielo
 
-Edición comercial del portafolio UGC de Val. La portada reacciona al movimiento del puntero y al desplazamiento. El corazón activa el atardecer.
+Edición comercial del portafolio UGC de Val. La portada reacciona al movimiento del puntero y al desplazamiento. El corazón activa el atardecer. La estrella y el rótulo «Pide un deseo» lanzan una lluvia de estrellas fugaces que funciona en ambos cielos. Con movimiento reducido, se muestran destellos fijos durante tres segundos.
 
 ## Ejecutar
 

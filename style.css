@@ -422,6 +422,102 @@ h1{letter-spacing:-.081em}
 }
 @media(prefers-reduced-motion:reduce){.float .gleam{opacity:.48;scale:.65}}
 
+/* Pide un deseo */
+.star{pointer-events:auto;z-index:6;min-width:44px;transition:none;border-radius:50%;touch-action:manipulation}
+.star:focus-visible{outline-color:var(--sun)}
+.star canvas,.star .still{transition:scale .38s var(--ease)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .star:hover canvas,.star:hover .still,.star:focus-visible canvas,.star:focus-visible .still{scale:1.09}
+}
+.wish-note{
+  position:absolute;z-index:5;top:calc(44% + min(6.5vw,9.5vh));left:5.3%;
+  display:flex;align-items:center;justify-content:center;min-height:44px;
+  transform:translateY(-32%) rotate(-8deg);font:clamp(20px,2.1vw,44px)/1 Pen;
+  cursor:pointer;user-select:none;white-space:nowrap;text-shadow:0 2px 8px #02174499
+}
+.wish-note svg{width:2em;height:1.4em;margin:-.15em 0 0 .28em;stroke-width:3;aspect-ratio:auto}
+.wishing .wish-note{color:var(--sun)}
+.wish-status{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+@media(min-width:761px) and (max-width:960px){
+  .wish-note{font-size:2.42vw}
+  .wish-note svg{display:none}
+}
+@media(min-width:761px) and (min-aspect-ratio:19/10) and (min-height:541px){
+  .wish-note{left:28%;top:64%;transform:translateX(-50%) rotate(-8deg);font-size:min(2.1vw,4vh)}
+  .wish-note svg{display:none}
+}
+@media(aspect-ratio < 6/5) and (min-width:761px){
+  .wish-note{left:19.5%;top:calc(36% + 17vw);transform:translateX(-50%) rotate(-8deg);font-size:2.75vw}
+  .wish-note svg{display:none}
+}
+@media(max-width:760px){
+  .wish-note{left:17.5%;top:calc(34% + 23vw);transform:translateX(-50%) rotate(-8deg);font-size:clamp(17px,5vw,27px)}
+  .wish-note svg{display:none}
+}
+@media(max-width:760px) and (min-aspect-ratio:2/3) and (min-height:641px){
+  .star{top:37%}
+  .wish-note{top:calc(37% + 17vw);left:14.5%;font-size:4.25vw}
+}
+@media(max-height:640px) and (orientation:portrait){
+  .wish-note{top:calc(36% + 20vw);left:16%}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .clouds,.sunset{background-size:100% 100%}
+  .wish-note{left:4%;top:51%;font-size:clamp(16px,2.4vw,22px);transform:translateY(-32%) rotate(-8deg)}
+  .wish-note svg{display:none}
+  .star{left:21.5%;top:44%}
+}
+.wishing .star:before{
+  content:"";position:absolute;inset:-45%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,#fffed8bf 5%,#ffda4473 25%,#ffb43400 65%);
+  animation:wish-light 1.6s ease-out both
+}
+@keyframes wish-light{
+  0%{transform:scale(.4);opacity:.1}
+  25%{transform:scale(1.1);opacity:1}
+  100%{transform:scale(1.45);opacity:0}
+}
+/* La lluvia pasa detrás del nombre y del retrato. */
+.shower{position:absolute;inset:0;pointer-events:none;overflow:hidden;--run:min(73vw,115svh);
+  -webkit-mask-image:linear-gradient(transparent 7%,black 14%);
+  mask-image:linear-gradient(transparent 7%,black 14%)}
+.shower>span{position:absolute;transform:rotate(-27deg);color:#ffe684}
+.shower>span:nth-child(3n){color:#ffb5d4}
+.shower>span:nth-child(3n + 2){color:#d8f6ff}
+.comet{
+  position:absolute;display:block;height:1em;width:1em;top:-.5em;left:-.5em;
+  animation:shoot var(--speed) cubic-bezier(.25,.25,.51,.95) var(--delay) both
+}
+.comet:before,.comet:after{
+  content:"";position:absolute;top:50%;left:50%;transform:translateY(-50%);
+  background:linear-gradient(90deg,#fff 0%,currentColor 18%,transparent);
+  width:9em;height:.14em;clip-path:polygon(0 0,100% 50%,0 100%)
+}
+.comet:after{height:.38em;opacity:.72;filter:blur(3px);clip-path:none;border-radius:60%}
+.comet svg{position:absolute;inset:0;width:100%;filter:drop-shadow(0 0 5px currentColor);fill:white;stroke:none;transform:rotate(27deg)}
+.comet svg use{color:white}
+.comet i{
+  position:absolute;top:50%;left:50%;width:.12em;height:.12em;border-radius:50%;background:white;
+  box-shadow:1.2em .19em white,2em -.23em currentColor,2.8em .25em currentColor,4.6em -.2em #fff9,5.7em .36em #fff8
+}
+@keyframes shoot{
+  0%{transform:translateX(calc(.55 * var(--run))) scale(.3);opacity:0}
+  23%{opacity:.98}
+  46%{transform:translateX(0) scale(1)}
+  65%{opacity:1}
+  100%{transform:translateX(calc(-.45 * var(--run))) scale(.54);opacity:0}
+}
+@media(max-aspect-ratio:4/5){
+  .shower{--run:104vw}
+  .shower>span{transform:rotate(-43deg)}
+  .comet svg{transform:rotate(43deg)}
+  .comet:before,.comet:after{width:7em}
+}
+@media(prefers-reduced-motion:reduce){
+  .comet:before,.comet:after,.comet i{display:none}
+  .comet svg{filter:drop-shadow(0 0 5px currentColor)}
+}
+
 /* Reseñas */
 #resenas{
   text-align:center;position:relative;isolation:isolate;

@@ -4,12 +4,13 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(x,min=0,max=1)=>Math.min(max,Math.max(min,x));
 const sky=$('.sky'),portrait=$('.portrait'),title=$('h1'),mast=$('.mast'),clouds=$('.clouds');
-const star=$('.star'),heart=$('.heart'),front=all('.hi,.explore,.rightnote,.glimmers');
+const star=$('.star'),heart=$('.heart'),front=all('.hi,.explore,.rightnote,.wish-note,.glimmers');
 const gold=sculpture($('#foilStar'),false),pink=sculpture($('#foilHeart'),true);
 const preview=$('.clip video'),music=$('#music'),toggle=$('#audio');
 let tx=0,ty=0,x=0,y=0,last=-100,alive=true,raf=0;
+let wishStart=-3200;
 let spinStart=-2000,turnFrom=0,turnTo=0,pose=0,lightFrom=0,lightTo=0,lightMix=0;
-[[6,43,21],[28,67,12],[91,51,29],[70,40,22],[87,68,11],[15,47,9],[30,18,16],[78,68,13]].forEach(([l,t,w],i)=>{
+[[5,43,17],[28,67,12],[91,51,29],[70,40,22],[87,68,11],[8,56,10],[30,18,16],[78,68,13]].forEach(([l,t,w],i)=>{
   const s=document.createElement('span');
   s.innerHTML=icon('spark');
   s.firstChild.style.cssText='left:'+l+'%;top:'+t+'%;width:'+w+'px;animation-delay:-'+(i*.8)+'s';
@@ -40,11 +41,14 @@ function draw(now,force=false){
   lightMix=lightFrom+(lightTo-lightFrom)*ease;
   pose=turn;
   heart.style.transform='translate3d('+(x*17+a*190)+'px,'+(y*15+wave*6-a*260)+'px,0) rotate('+(wave*3+x*8+a*96-beat*9)+'deg) scale('+(1+.075*beat)+')';
-  star.style.transform='translate3d('+(-x*24-a*200)+'px,'+(-y*21-wave*8-a*150-9*beat)+'px,0) rotate('+(x*8-wave*5-a*120+beat*17)+'deg)';
+  const wishProgress=reduced?1:clamp((now-wishStart)/1080);
+  const roll=wishProgress===1?0:wishProgress*wishProgress*(3-2*wishProgress);
+  const lift=Math.sin(Math.PI*wishProgress);
+  star.style.transform='translate3d('+(-x*24-a*200)+'px,'+(-y*21-wave*8-a*150-9*beat-12*lift)+'px,0) rotate('+(x*8-wave*5-a*120+beat*17+roll*360)+'deg) scale('+(1+.17*lift)+')';
   front.forEach(o=>{o.style.opacity=clamp(1-scroll*3.1);o.style.visibility=scroll>.32?'hidden':'visible'});
-  if(force||step<1||now-last>=22){
+  if(force||step<1||wishProgress<1||now-last>=22){
     pink(.19+.16*wave+x*.52+scroll*2+turn,-.12+y*.38+.105*Math.sin(time*.9)+beat*.21,lightMix);
-    gold(-.24+.24*Math.sin(time*.86)-x*.54-.72*beat,.18-y*.42+.12*Math.sin(time*.74)-beat*.23,lightMix);
+    gold(-.24+.24*Math.sin(time*.86)-x*.54-.72*beat+.95*lift,.18-y*.42+.12*Math.sin(time*.74)-beat*.23-.53*lift,lightMix);
     last=now;
   }
   if(alive&&!reduced&&!raf)raf=requestAnimationFrame(t=>draw(t));
@@ -330,6 +334,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.con
 const clock=new Intl.DateTimeFormat('es-CO',{hour:'2-digit',minute:'2-digit',timeZone:'America/Bogota',hourCycle:'h23'});
 function showTime(){$('time').textContent=clock.format(new Date())}
 showTime();setInterval(showTime,20000);
+
+// Cada estela tiene un punto medio dentro del cielo, un tamaño y un momento de salida.
+const constellation=[
+  [19,29,1.14,0],[67,12,.79,115],[86,37,1.3,240],[31,54,.85,310],
+  [53,22,1.25,410],[9,45,.71,505],[78,54,.94,630],[39,10,.73,720],
+  [95,26,.7,820],[26,39,1.21,950],[11,18,.89,1080],[71,31,1.06,1190],
+  [48,47,.76,1300],[93,60,.84,1390],[15,61,1,1510],[82,16,1.16,1650]
+];
+const shower=$('.shower'), wishLabel=$('.wish-note span'), wishStatus=$('.wish-status');
+let wishTimer=0;
+function wish(){
+  const now=performance.now();
+  if(now-wishStart<1100)return;
+  wishStart=now;
+  clearTimeout(wishTimer);
+  sky.classList.add('wishing');
+  wishLabel.textContent='¡Que se cumpla!';
+  wishStatus.textContent='¡Que se cumpla! El cielo se llena de estrellas.';
+  const size=clamp(sky.clientWidth*.016,14,28);
+  shower.replaceChildren(...constellation.map(([left,top,k,delay])=>{
+    const trail=document.createElement('span');
+    trail.style.cssText='left:'+left+'%;top:'+top+'%;font-size:'+size*k+'px;--speed:'+Math.round(980+340*k)+'ms;--delay:'+delay+'ms';
+    trail.innerHTML='<i class="comet">'+icon('spark')+'<i></i></i>';
+    return trail;
+  }));
+  wishTimer=setTimeout(()=>{
+    sky.classList.remove('wishing');
+    shower.replaceChildren();
+    wishLabel.textContent='Pide un deseo';
+    wishStatus.textContent='';
+  },3150);
+}
+star.onclick=wish;
 
 function switchLight(){
   const dusk=document.body.classList.toggle('evening');

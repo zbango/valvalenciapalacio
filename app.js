@@ -61,7 +61,10 @@ new IntersectionObserver(resume).observe(sky);
 document.addEventListener('visibilitychange',resume);
 fit();
 // El paquete autónomo define VAL_ASSETS. El repositorio usa rutas relativas.
-function media(path){return window.VAL_ASSETS?.[path] || 'media/'+path}
+function media(path){
+  const version = /^\d+\.mp4$/.test(path) && location.protocol !== 'file:' ? '?v=original' : '';
+  return window.VAL_ASSETS?.[path] || 'media/'+path+version;
+}
 const videos=[
   [4,'Una noche en Sunset','Presentación en cámara','Val sonríe mientras sirven la cena en una terraza.',57],
   [3,'Escapada al campo','Turismo','Val extiende la mano junto a un estanque entre montañas.',22],
@@ -227,7 +230,7 @@ function openPiece(list,n){
   const el=document.createElement(duration?'video':'img');
   if(duration){
     el.controls=true;el.playsInline=true;el.poster=media(id+'.jpg');el.src=media(id+'.mp4');
-    el.setAttribute('aria-label',name+' con música instrumental');
+    el.setAttribute('aria-label',name+(id==='reel'?' con música instrumental':' con audio original'));
   }else{el.src=media(id+'.jpg');el.alt=alt}
   frame.append(el);
   $('#pieceTitle').textContent=name;

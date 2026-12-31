@@ -30,9 +30,12 @@
 <div class="cover">
 <section class="sky" aria-label="Portada">
 <div class="clouds"><div class="sunset"></div></div>
+<div class="shower" aria-hidden="true"></div>
 <h1><span class="mast">Val Valencia</span>
 <span class="sign">Palacio<svg viewBox="0 0 240 42" aria-hidden="true"><path d="M5 17 Q120 -3 232 11 Q107 16 68 31 Q115 23 162 25"/></svg></span></h1>
-<div class="star float" aria-hidden="true"><canvas id="foilStar" aria-hidden="true"></canvas><img class="still" src="media/estrella.png" alt=""><svg class="gleam"><use href="#spark"/></svg></div>
+<button id="wish" class="star float" type="button" aria-label="Pide un deseo. Lanzar estrellas fugaces"><canvas id="foilStar" aria-hidden="true"></canvas><img class="still" src="media/estrella.png" alt=""><svg class="gleam" aria-hidden="true"><use href="#spark"/></svg></button>
+<label class="wish-note" for="wish" aria-hidden="true"><span>Pide un deseo</span><svg viewBox="0 0 124 74" aria-hidden="true"><path d="M4 49Q37 71 57 39C69 17 40 12 46 39C52 70 87 51 117 12M97 13L118 10L115 30"/></svg></label>
+<span class="wish-status" role="status"></span>
 <div class="portrait"><img fetchpriority="high" src="media/60.png" alt="Val sonríe a cámara con una camisa verde estampada"></div>
 <button class="heart float" aria-label="Atardecer" aria-pressed="false" title="Cambiar el cielo"><canvas id="foilHeart" aria-hidden="true"></canvas><img class="still" src="media/corazon.png" alt=""><svg class="gleam"><use href="#spark"/></svg></button>
 <div class="hi">

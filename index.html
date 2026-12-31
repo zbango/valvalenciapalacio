@@ -60,39 +60,50 @@ Ver reel <small>0:16</small></button></div>
 <button class="circle next" aria-label="Trabajo siguiente"><svg><use href="#arrow"/></svg></button></div>
 <div class="dots"></div>
 </section>
-<section id="resenas" aria-labelledby="titulo-resenas" aria-roledescription="carrusel">
+<section id="resenas" aria-labelledby="titulo-resenas">
   <h2 class="small" id="titulo-resenas"><svg><use href="#spark"/></svg> Reseñas <svg><use href="#spark"/></svg></h2>
   <p class="pencil">Después de la entrega</p>
-  <div id="quotes" aria-live="polite" aria-atomic="true" tabindex="0" role="group" aria-label="Reseñas. Usa las flechas para cambiar de mensaje.">
-    <div class="review">
-      <blockquote>“A la jefe le encantó el video que hiciste”</blockquote>
-      <img hidden loading="lazy" src="media/resena-1.jpg" alt="A la jefe le encantó el video que hiciste">
+  <p class="review-help">Toca una captura para ampliarla</p>
+  <div id="quotes">
+    <div class="review-column">
+      <button class="review" aria-haspopup="dialog" aria-controls="review-viewer">
+        <img loading="lazy" width="1290" height="180" src="media/resena-1.jpg" alt="A la jefe le encantó el video que hiciste">
+      </button>
+      <button class="review" aria-haspopup="dialog" aria-controls="review-viewer">
+        <img loading="lazy" width="1290" height="799" src="media/resena-3.jpg" alt="Quedó perfecto 😍. En respuesta a un mensaje de voz de 7 segundos, «Si perfecto yo tengo iPhone». Hoy mismo lo subo 🫶🏻">
+      </button>
+      <button class="review" aria-haspopup="dialog" aria-controls="review-viewer">
+        <img loading="lazy" width="1290" height="185" src="media/resena-5.jpg" alt="Quedaron Super bien">
+      </button>
     </div>
-    <div class="review" hidden>
-      <blockquote>“Valeria, realmente quedé muy contento con el trabajo…”</blockquote>
-      <img hidden loading="lazy" src="media/resena-2.jpg" alt="Valeria, realmente quedé muy contento con el trabajo y quisiera hacer una… La captura termina aquí.">
-    </div>
-    <div class="review" hidden>
-      <blockquote>“Quedó perfecto 😍”</blockquote>
-      <img hidden loading="lazy" src="media/resena-3.jpg" alt="Quedó perfecto 😍. Si perfecto yo tengo iPhone. Hoy mismo lo subo 🫶🏻">
-    </div>
-    <div class="review" hidden>
-      <blockquote>“Me encantó 😍😍😍”</blockquote>
-      <img hidden loading="lazy" src="media/resena-4.jpg" alt="Súper. Me encantó 😍😍😍. Quedó genial.">
-    </div>
-    <div class="review" hidden>
-      <blockquote>“Quedaron Super bien”</blockquote>
-      <img hidden loading="lazy" src="media/resena-5.jpg" alt="Quedaron Super bien">
-    </div>
-    <div class="review" hidden>
-      <blockquote>“Si me gustó mucho 🥰”</blockquote>
-      <img hidden loading="lazy" src="media/resena-6.jpg" alt="Mi Vale. Está bien. Si me gustó mucho 🥰">
+    <div class="review-column">
+      <button class="review" aria-haspopup="dialog" aria-controls="review-viewer">
+        <img loading="lazy" width="1290" height="497" src="media/resena-4.jpg" alt="Súper. Me encantó 😍😍😍. Quedó genial.">
+      </button>
+      <button class="review" aria-haspopup="dialog" aria-controls="review-viewer">
+        <img loading="lazy" width="1290" height="536" src="media/resena-6.jpg" alt="En respuesta al archivo IMG_1162.MOV, «Mi Vale». Está bien. Si me gustó mucho 🥰. Reacción de corazón rojo ❤️">
+      </button>
+      <button class="review" aria-haspopup="dialog" aria-controls="review-viewer">
+        <img loading="lazy" width="1258" height="180" src="media/resena-2.jpg" alt="Valeria, realmente quedé muy contento con el trabajo y quisiera hacer una… La captura termina aquí.">
+      </button>
     </div>
   </div>
-  <button class="original" aria-controls="quotes">Ver captura original</button>
-  <div class="quote-nav"><button class="circle prev" aria-label="Reseña anterior"><svg><use href="#arrow"/></svg></button><span>01 / 06</span><button class="circle next" aria-label="Reseña siguiente"><svg><use href="#arrow"/></svg></button></div>
   <button class="pill yellow" data-contact>Cotizar mi proyecto <svg><use href="#up"/></svg></button>
 </section>
+<dialog id="review-viewer" aria-labelledby="review-title">
+  <div class="bar">
+    <span class="small" id="review-title" aria-live="polite"></span>
+    <button class="circle close" aria-label="Cerrar captura" autofocus><svg><use href="#x"/></svg></button>
+  </div>
+  <div id="review-frame" class="review-frame" tabindex="0" role="group" aria-label="Captura original">
+    <img alt="" draggable="false">
+  </div>
+  <div class="quote-nav">
+    <button class="circle prev" aria-label="Reseña anterior"><svg><use href="#arrow"/></svg></button>
+    <button id="zoom-review" aria-controls="review-frame">Acercar</button>
+    <button class="circle next" aria-label="Reseña siguiente"><svg><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
 <section id="val" aria-labelledby="bio">
 <div class="album"><button id="stack" aria-label="Pasar a la siguiente foto de Val"><span class="print"><img src="media/44.jpg" alt="Val en un balcón con vistas a Cali"></span><span class="print"><img src="media/21.jpg" alt="Val con su celular"></span><span class="print"><img src="media/16.jpg" alt="Val con una galleta"></span></button>
 <div class="seal" aria-hidden="true"><svg viewBox="0 0 116 116"><defs><path id="ring" d="M58 58m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><text textLength="268"><textPath href="#ring">DE CALI CON AMOR · DE CALI CON AMOR · </textPath></text></svg>

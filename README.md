@@ -18,7 +18,7 @@ Para entregar un único archivo que funcione sin conexión, ejecuta `python3 exp
 
 - `index.html` incluye la estructura, los textos, el álbum y los enlaces de contacto.
 - `style.css` controla la portada, los dos ambientes y las adaptaciones para móvil y movimiento reducido.
-- `foil.js` dibuja el corazón y la estrella en WebGL. Incluye una alternativa SVG.
+- `foil.js` modela el corazón y la estrella en 3D con WebGL. Los reflejos cambian con la luz del cielo. Al activar la opción de reducir movimiento, la luz cambia sin giro. Si el dispositivo no admite WebGL, se muestran las imágenes `media/corazon.png` y `media/estrella.png`.
 - `app.js` contiene el orden de los trabajos, sus títulos, los servicios y los controles. Las reseñas se recorren con flechas, teclado o gestos sobre el mensaje.
 - `media/` contiene el reel de 16 segundos, las diez piezas con sus portadas, las fotos, la música y las fuentes con sus licencias.
 

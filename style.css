@@ -72,11 +72,11 @@ h1{position:absolute;top:13%;width:100%;text-align:center;font:400 17vw/1 Ed;let
 .rightnote{right:7%;bottom:26%;transform:rotate(-9deg);font:clamp(23px,2.3vw,50px) Pen;display:flex;flex-direction:column-reverse;align-items:flex-start}
 .rightnote svg{width:3em;height:1.8em;stroke-width:3;margin-left:-1.4em;transform:rotate(23deg)}
 .float{position:absolute;z-index:3;pointer-events:none;aspect-ratio:1;will-change:transform}
-.float canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 10px #0918411a)}
+
 .star{width:min(13vw,19vh);left:19%;top:37%;rotate:-13deg}
 .heart{width:min(19vw,29vh);right:16%;top:45%;rotate:14deg}
-.gleam,.glimmers svg{position:absolute;animation:twinkle 3.1s ease-in-out infinite alternate}
-.gleam{width:22%;left:18%;top:15%}
+.glimmers svg{position:absolute;animation:twinkle 3.1s ease-in-out infinite alternate}
+
 .glimmers{position:absolute;inset:0;z-index:4;pointer-events:none}
 @keyframes twinkle{0%,12%{opacity:.42;scale:.62;rotate:-7deg}85%,100%{opacity:1;scale:1;rotate:7deg}}
 /* El archivo */
@@ -311,7 +311,7 @@ h1{letter-spacing:-.081em}
 /* Del mediodía al atardecer */
 .heart{pointer-events:auto;border-radius:50%;z-index:6;transition:none}
 .heart canvas{transition:scale .4s var(--ease)}
-.heart:hover canvas{scale:1.07}
+
 .sunset{position:absolute;inset:0;background:url(media/tarde.png) center/100% 100% no-repeat;clip-path:circle(0 at var(--origin,75% 56%));transition:clip-path 1.28s cubic-bezier(.5,0,.2,1)}
 .evening .sunset{clip-path:circle(160% at var(--origin,75% 56%))}
 .evening{--ink:#351633;--blue:#782065;--sun:#ffdd86;--paper:#fff4eb}
@@ -389,6 +389,38 @@ h1{letter-spacing:-.081em}
  .small{font-size:9px}
  .explore{bottom:4%}
 }
+
+/* Figuras en la portada */
+.float canvas,.float .still{
+  display:block;width:100%;height:100%;pointer-events:none;
+  filter:drop-shadow(0 9px 9px #071c5229) drop-shadow(0 2px 2px #071c5221)
+}
+.float canvas:not([hidden])+.still{display:none}
+.evening .still{filter:sepia(.12) saturate(1.2) drop-shadow(0 10px 12px #47004e38)}
+.star{rotate:-10deg}
+.heart{rotate:10deg}
+.float .gleam{position:absolute;width:13%;color:#fffef5;top:17%;left:18%;pointer-events:none;
+  filter:drop-shadow(0 0 4px #fffad2);animation:glint 4.6s ease-in-out infinite}
+.star .gleam{top:28%;left:38%;width:15%;animation-delay:-2.2s}
+@keyframes glint{
+  0%,65%,100%{scale:.24;opacity:0;rotate:-20deg}
+  79%{scale:1.1;opacity:1;rotate:2deg}
+  89%{scale:.6;opacity:.6;rotate:16deg}
+}
+@media (min-width:761px) and (min-aspect-ratio:6/5){
+  .star{top:44%;left:21.5%}
+  .heart{top:48%;right:20%}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .heart:hover canvas,.heart:hover .still{scale:1.06}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .rightnote{top:calc(48% + 31vw);right:3%}
+}
+@media(max-height:640px) and (orientation:portrait){
+  .rightnote{top:calc(44% + 27vw);display:flex}
+}
+@media(prefers-reduced-motion:reduce){.float .gleam{opacity:.48;scale:.65}}
 
 /* Reseñas */
 #resenas{

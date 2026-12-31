@@ -8,7 +8,8 @@ const star=$('.star'),heart=$('.heart'),front=all('.hi,.explore,.rightnote,.glim
 const gold=sculpture($('#foilStar'),false),pink=sculpture($('#foilHeart'),true);
 const preview=$('.clip video'),music=$('#music'),toggle=$('#audio');
 let tx=0,ty=0,x=0,y=0,last=-100,alive=true,raf=0;
-[[6,43,21],[26,54,15],[91,51,29],[70,40,22],[87,68,11],[15,47,9],[30,18,16],[74,70,14]].forEach(([l,t,w],i)=>{
+let spinStart=-2000,turnFrom=0,turnTo=0,pose=0,lightFrom=0,lightTo=0,lightMix=0;
+[[6,43,21],[28,67,12],[91,51,29],[70,40,22],[87,68,11],[15,47,9],[30,18,16],[78,68,13]].forEach(([l,t,w],i)=>{
   const s=document.createElement('span');
   s.innerHTML=icon('spark');
   s.firstChild.style.cssText='left:'+l+'%;top:'+t+'%;width:'+w+'px;animation-delay:-'+(i*.8)+'s';
@@ -31,12 +32,19 @@ function draw(now,force=false){
   title.style.transform='translate3d('+(-x*11)+'px,'+(-a*32-y*1.5)+'%,0) scale('+(1+scroll*.28)+')';
   portrait.style.transform='translate3d(calc(-50% + '+x*16+'px),'+(a*26+y*.48)+'%,0) scale('+(1+scroll*.12)+')';
   clouds.style.transform='translate3d('+(-x*.75)+'%,'+(-y*.8)+'%,0) scale('+(1+.2*scroll)+')';
-  heart.style.transform='translate3d('+(x*23+a*190)+'px,'+(y*18+wave*8-a*260)+'px,0) rotate('+(wave*4+x*11+a*96)+'deg)';
-  star.style.transform='translate3d('+(-x*32-a*200)+'px,'+(-y*31-wave*10-a*150)+'px,0) rotate('+(x*10-wave*8-a*120)+'deg)';
+  // Movimiento corto al tocar el corazón. La luz sigue el cambio de cielo.
+  const step=reduced?1:clamp((now-spinStart)/1180);
+  const ease=step*step*(3-2*step);
+  const beat=Math.sin(step*Math.PI);
+  const turn=turnFrom+(turnTo-turnFrom)*ease;
+  lightMix=lightFrom+(lightTo-lightFrom)*ease;
+  pose=turn;
+  heart.style.transform='translate3d('+(x*17+a*190)+'px,'+(y*15+wave*6-a*260)+'px,0) rotate('+(wave*3+x*8+a*96-beat*9)+'deg) scale('+(1+.075*beat)+')';
+  star.style.transform='translate3d('+(-x*24-a*200)+'px,'+(-y*21-wave*8-a*150-9*beat)+'px,0) rotate('+(x*8-wave*5-a*120+beat*17)+'deg)';
   front.forEach(o=>{o.style.opacity=clamp(1-scroll*3.1);o.style.visibility=scroll>.32?'hidden':'visible'});
-  if(force||now-last>40){
-    pink(.19+.18*wave+x*.48+scroll*2,-.12+y*.42+.11*Math.sin(time*.9));
-    gold(-.28+.31*Math.sin(time*.86)-x*.65,.28-y*.52);
+  if(force||step<1||now-last>=22){
+    pink(.19+.16*wave+x*.52+scroll*2+turn,-.12+y*.38+.105*Math.sin(time*.9)+beat*.21,lightMix);
+    gold(-.24+.24*Math.sin(time*.86)-x*.54-.72*beat,.18-y*.42+.12*Math.sin(time*.74)-beat*.23,lightMix);
     last=now;
   }
   if(alive&&!reduced&&!raf)raf=requestAnimationFrame(t=>draw(t));
@@ -327,8 +335,15 @@ function switchLight(){
   const dusk=document.body.classList.toggle('evening');
   heart.setAttribute('aria-pressed',dusk);
   $('meta[name="theme-color"]').content=dusk?'#33104d':'#0753bf';
-  if(motion.matches)return;
-  heart.animate([{rotate:'14deg'},{rotate:'-5deg',offset:.32},{rotate:'374deg'}],{duration:980,easing:'cubic-bezier(.24,.06,.14,1)'});
+  spinStart=performance.now();
+  lightFrom=lightMix;
+  lightTo=dusk?1:0;
+  turnFrom=pose;
+  turnTo=Math.round(pose/(2*Math.PI)+1)*2*Math.PI;
+  if(motion.matches){draw(spinStart,true);return}
+  if($('#foilHeart').hidden){
+    heart.animate([{scale:1},{scale:1.09},{scale:1}],{duration:580,easing:'ease-out'});
+  }
   const box=heart.getBoundingClientRect(),sx=box.left+box.width*.5,sy=box.top+box.height*.5;
   $('.sunset').style.setProperty('--origin',sx+'px '+sy+'px');
   for(let i=0;i<26;i++){

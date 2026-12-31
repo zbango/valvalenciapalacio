@@ -293,7 +293,7 @@ form.onsubmit=e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(form));
   output.value=['¡Hola, Val! Soy de '+d.brand.trim()+'. Me gustaría cotizar lo siguiente:',d.format+' · '+d.count+(d.count==='1'?' pieza':' piezas'),ref.hidden?'':ref.firstChild.textContent,'Uso: '+d.use,'Entrega: '+(d.deadline?d.deadline.split('-').reverse().join('/'):'por definir'),d.notes.trim(),'¡Gracias!'].filter(Boolean).join('\n');
-  form.hidden=true;message.hidden=false;contact.scrollTop=0;output.focus();
+  updateDrafts();form.hidden=true;message.hidden=false;contact.scrollTop=0;output.focus({preventScroll:true});
 };
 $('#message .edit').onclick=edit;
 $('#copy').onclick=async()=>{
@@ -344,3 +344,46 @@ function switchLight(){
 heart.onclick=switchLight;
 $('.rightnote').onclick=switchLight;
 
+// El cambio de reseña siempre vuelve a la cita, incluso al deslizar una captura.
+const quotes=all('#quotes .review'), quoteStage=$('#quotes'), original=$('#resenas .original');
+let quoteIndex=0, startTouch=null;
+function displayReview(showOriginal=false){
+  const current=quotes[quoteIndex];
+  current.querySelector('blockquote').hidden=showOriginal;
+  current.querySelector('img').hidden=!showOriginal;
+  original.textContent=showOriginal?'Volver a la reseña':'Ver captura original';
+}
+function quoteStep(delta){
+  quoteIndex=(quoteIndex+delta+quotes.length)%quotes.length;
+  displayReview();
+  quotes.forEach((q,i)=>q.hidden=i!==quoteIndex);
+  $('.quote-nav span').textContent=pad(quoteIndex+1)+' / '+pad(quotes.length);
+}
+original.onclick=()=>displayReview(quotes[quoteIndex].querySelector('img').hidden);
+$('.quote-nav .prev').onclick=()=>quoteStep(-1);
+$('.quote-nav .next').onclick=()=>quoteStep(1);
+$('#resenas').onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  quoteStep(e.key==='ArrowLeft'?-1:1);
+};
+quoteStage.addEventListener('touchstart',e=>{
+  startTouch=e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+quoteStage.addEventListener('touchcancel',()=>{startTouch=null});
+quoteStage.addEventListener('touchend',e=>{
+  if(!startTouch)return;
+  const dx=e.changedTouches[0].clientX-startTouch.clientX;
+  const dy=e.changedTouches[0].clientY-startTouch.clientY;
+  startTouch=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>1.4*Math.abs(dy))quoteStep(dx<0?1:-1);
+},{passive:true});
+
+// Los enlaces se preparan localmente. Solo se abren al elegir un canal.
+function updateDrafts(){
+  const body=encodeURIComponent(output.value);
+  $('#email').href=$('#direct-email').href+'?subject='+encodeURIComponent('Solicitud de cotización UGC')+'&body='+body;
+  $('#whatsapp').href=$('#direct-whatsapp').href+'?text='+body;
+  feedback.textContent='';
+}
+output.addEventListener('input',updateDrafts);

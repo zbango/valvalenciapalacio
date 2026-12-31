@@ -28,12 +28,12 @@ Para entregar un único archivo que funcione sin conexión, ejecuta `python3 exp
 2. Desliza el carrusel, prueba las flechas y abre las fotos desde la cuadrícula.
 3. Elige **Quiero algo así** desde una pieza, completa la solicitud y comprueba que el mensaje conserva el título correcto.
 4. Comprueba la portada en móvil, con movimiento reducido y sin WebGL.
-5. Recorre las seis reseñas y abre las capturas originales. Comprueba también el ciclo de la última a la primera.
+5. Comprueba que las seis capturas se ven completas. Toca una para ampliar, prueba el zoom y recorre las demás con las flechas o deslizando. Comprueba también el ciclo de la última a la primera.
 6. En una cotización, modifica el mensaje y comprueba los enlaces de WhatsApp y correo antes de abrirlos.
 
 La cotización prepara texto localmente. Al pulsar WhatsApp o correo, el navegador abre la aplicación elegida con el borrador. El visitante confirma el envío en esa aplicación. El formulario no almacena datos en un servidor. Los enlaces directos del pie y del inicio de la cotización abren cada canal sin un borrador.
 
-La biografía de Val se conserva íntegra y está en `#val`. Las seis reseñas usan fragmentos de los mensajes originales, disponibles en `media/resena-1.jpg` a `media/resena-6.jpg`. La segunda captura se interrumpe a mitad de frase. Los puntos suspensivos marcan el recorte. El proceso en `#proceso` es una propuesta de cinco pasos y se puede ajustar con Val. El número usa el prefijo de Colombia (+57) y el teléfono publicado en el portafolio.
+La biografía de Val se conserva íntegra y está en `#val`. Las seis reseñas muestran directamente los archivos originales, disponibles en `media/resena-1.jpg` a `media/resena-6.jpg`. La imagen `resena-2.jpg` se interrumpe a mitad de frase en la fuente. Se conserva íntegra y su descripción accesible indica dónde termina. El proceso en `#proceso` es una propuesta de cinco pasos y se puede ajustar con Val. El número usa el prefijo de Colombia (+57) y el teléfono publicado en el portafolio.
 
 ## Material
 

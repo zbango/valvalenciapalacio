@@ -398,30 +398,47 @@ h1{letter-spacing:-.081em}
 }
 .evening #resenas{background-image:linear-gradient(#37094e80,#2e0a4299),url(media/tarde.png)}
 #resenas h2{justify-content:center;font-size:12px;letter-spacing:.25em;color:var(--sun)}
-#resenas .pencil{margin:18px auto 20px;font:clamp(30px,3.2vw,68px)/1 Pen;transform:rotate(-4deg);color:var(--sun)}
+#resenas .pencil{margin:18px auto;font:clamp(38px,4.2vw,82px)/1.06 Pen;transform:rotate(-3deg);color:var(--sun)}
+.review-help{font-size:15px;text-shadow:0 1px 6px #04133855}
 #quotes{
-  display:grid;place-items:center;min-height:3.15em;touch-action:pan-y pinch-zoom;
-  font:400 clamp(36px,5.7vw,118px)/1.07 Ed;letter-spacing:-.066em
+  --gap:clamp(14px,1.5vw,27px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);
+  margin:clamp(26px,3vw,52px) auto clamp(30px,3vw,56px);max-width:1240px
 }
-.review{width:100%}
-.review>*{animation:raise .45s var(--ease)}
-.review blockquote{margin:0 auto;max-width:15em;text-wrap:balance;text-shadow:0 2px 12px #00215b48}
-.review img{
-  display:block;width:auto;max-width:min(100%,900px);max-height:3.1em;margin:auto;
-  border-radius:12px;box-shadow:0 16px 32px #04133844
+.review-column{display:flex;flex-direction:column;justify-content:space-between;gap:var(--gap)}
+.review{
+  display:block;width:100%;cursor:zoom-in;border-radius:12px;
+  box-shadow:0 12px 28px #04133836,0 0 0 1px #ffffff33
 }
-@keyframes raise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.original{min-height:44px;text-decoration:underline;text-underline-offset:.28em;font-size:15px}
-.original:hover{color:var(--sun)}
-.quote-nav{display:flex;align-items:center;justify-content:center;gap:23px;margin:14px 0 28px;font:14px monospace}
+.review img{display:block;width:100%;height:auto;border-radius:inherit}
+.review:focus-visible{outline-color:var(--sun)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .review:hover{transform:translateY(-4px)}
+}
+#review-viewer{width:min(96vw,1160px);overflow:visible}
+#review-viewer .bar{padding:8px}
+.review-frame{
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+  height:min(62dvh,60vw,730px);overflow:auto;overscroll-behavior:contain;
+  touch-action:pan-y pinch-zoom;cursor:zoom-in
+}
+.review-frame img{
+  display:block;width:100%;height:100%;min-height:0;max-height:min(62dvh,60vw,730px);
+  object-fit:contain;user-select:none
+}
+.review-frame.enlarged{display:flex;flex-direction:column;align-items:flex-start;touch-action:auto;cursor:grab}
+.review-frame.enlarged:active{cursor:grabbing}
+.review-frame.enlarged img{flex:none;width:max(175%,640px);height:auto;max-height:none;margin-block:auto}
+.quote-nav{display:flex;align-items:center;justify-content:center;gap:23px;padding:12px 0}
+#zoom-review{min-height:46px;min-width:115px;text-decoration:underline;text-underline-offset:.28em}
+#zoom-review:hover{color:var(--sun)}
 @media (min-width:761px) and (max-width:950px){nav{font-size:13px;gap:1.7vw;left:41%}}
-@media (max-width:760px){
-  #quotes{min-height:4.55em;font-size:clamp(32px,9.3vw,56px)}
-  #resenas{background-position:12% center}
-  .review img{max-height:4.45em}
-  .quote-nav{margin:14px 0 28px}
+@media (max-width:920px){
+  #resenas{padding-inline:3vw;background-position:12% center}
+  #quotes{grid-template-columns:minmax(0,1fr);max-width:610px}
+  .review{border-radius:9px}
+  .review-help{font-size:14px}
 }
-
 /* El álbum y la nota de Val */
 #val{grid-template-columns:42% minmax(0,1fr);column-gap:9%;padding-block:7vw}
 #bio{font-size:clamp(49px,5.8vw,135px);text-wrap:balance}

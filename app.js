@@ -251,7 +251,7 @@ viewer.onkeydown=e=>{
   }
 };
 viewer.onclose=()=>{clearViewer();mix();resume()};
-for(const modal of [viewer,contact]){
+for(const modal of [viewer,contact,$('#review-viewer')]){
   modal.querySelector('.close').onclick=()=>modal.close();
   modal.addEventListener('click',e=>{
     if(e.target!==modal)return;
@@ -344,39 +344,60 @@ function switchLight(){
 heart.onclick=switchLight;
 $('.rightnote').onclick=switchLight;
 
-// El cambio de reseña siempre vuelve a la cita, incluso al deslizar una captura.
-const quotes=all('#quotes .review'), quoteStage=$('#quotes'), original=$('#resenas .original');
-let quoteIndex=0, startTouch=null;
-function displayReview(showOriginal=false){
-  const current=quotes[quoteIndex];
-  current.querySelector('blockquote').hidden=showOriginal;
-  current.querySelector('img').hidden=!showOriginal;
-  original.textContent=showOriginal?'Volver a la reseña':'Ver captura original';
+// Las imágenes del mosaico y del visor son los mismos archivos originales.
+const reviews=all('#quotes .review'), reviewViewer=$('#review-viewer');
+const reviewFrame=$('.review-frame'), enlargedImage=$('.review-frame img'), zoom=$('#zoom-review');
+let reviewIndex=0, startTouch=null;
+function setReviewZoom(enlarged){
+  reviewFrame.classList.toggle('enlarged',enlarged);
+  zoom.textContent=enlarged?'Ajustar':'Acercar';
+  reviewFrame.scrollLeft=reviewFrame.scrollTop=0;
 }
-function quoteStep(delta){
-  quoteIndex=(quoteIndex+delta+quotes.length)%quotes.length;
-  displayReview();
-  quotes.forEach((q,i)=>q.hidden=i!==quoteIndex);
-  $('.quote-nav span').textContent=pad(quoteIndex+1)+' / '+pad(quotes.length);
+function showReview(n){
+  reviewIndex=(n+reviews.length)%reviews.length;
+  const source=reviews[reviewIndex].querySelector('img');
+  setReviewZoom(false);
+  enlargedImage.src=source.src;
+  enlargedImage.alt=source.alt;
+  $('#review-title').textContent='Reseña '+pad(reviewIndex+1)+' / '+pad(reviews.length);
+  if(!reviewViewer.open){reviewViewer.showModal();resume()}
 }
-original.onclick=()=>displayReview(quotes[quoteIndex].querySelector('img').hidden);
-$('.quote-nav .prev').onclick=()=>quoteStep(-1);
-$('.quote-nav .next').onclick=()=>quoteStep(1);
-$('#resenas').onkeydown=e=>{
+reviews.forEach((button,i)=>button.onclick=()=>showReview(i));
+reviewViewer.onclose=()=>{startTouch=null;resume()};
+$('#review-viewer .prev').onclick=()=>showReview(reviewIndex-1);
+$('#review-viewer .next').onclick=()=>showReview(reviewIndex+1);
+zoom.onclick=()=>setReviewZoom(!reviewFrame.classList.contains('enlarged'));
+let pan=null, moved=false;
+reviewFrame.addEventListener('pointerdown',e=>{
+  moved=false;
+  if(e.pointerType!=='mouse'||e.button!==0||!reviewFrame.classList.contains('enlarged'))return;
+  pan={x:e.clientX,y:e.clientY,left:reviewFrame.scrollLeft,top:reviewFrame.scrollTop};
+  reviewFrame.setPointerCapture(e.pointerId);
+});
+reviewFrame.addEventListener('pointermove',e=>{
+  if(!pan)return;
+  const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+  if(moved)reviewFrame.scrollTo(pan.left-dx,pan.top-dy);
+});
+reviewFrame.addEventListener('lostpointercapture',()=>{pan=null});
+reviewFrame.onclick=()=>{if(!moved)zoom.click()};
+reviewViewer.onkeydown=e=>{
+  if(e.target===reviewFrame&&reviewFrame.classList.contains('enlarged'))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();
-  quoteStep(e.key==='ArrowLeft'?-1:1);
+  showReview(reviewIndex+(e.key==='ArrowLeft'?-1:1));
 };
-quoteStage.addEventListener('touchstart',e=>{
-  startTouch=e.touches.length===1?e.touches[0]:null;
+reviewFrame.addEventListener('touchstart',e=>{
+  startTouch=e.touches.length===1&&!reviewFrame.classList.contains('enlarged')?e.touches[0]:null;
 },{passive:true});
-quoteStage.addEventListener('touchcancel',()=>{startTouch=null});
-quoteStage.addEventListener('touchend',e=>{
+reviewFrame.addEventListener('touchcancel',()=>{startTouch=null});
+reviewFrame.addEventListener('touchend',e=>{
   if(!startTouch)return;
   const dx=e.changedTouches[0].clientX-startTouch.clientX;
   const dy=e.changedTouches[0].clientY-startTouch.clientY;
   startTouch=null;
-  if(Math.abs(dx)>42&&Math.abs(dx)>1.4*Math.abs(dy))quoteStep(dx<0?1:-1);
+  if(Math.abs(dx)>42&&Math.abs(dx)>1.4*Math.abs(dy))showReview(reviewIndex+(dx<0?1:-1));
 },{passive:true});
 
 // Los enlaces se preparan localmente. Solo se abren al elegir un canal.

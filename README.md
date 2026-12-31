@@ -1,6 +1,6 @@
 # Val Valencia Palacio · Cielo
 
-Segunda edición del portafolio UGC de Val. La portada reacciona al movimiento del puntero y al desplazamiento. El corazón activa el atardecer.
+Edición comercial del portafolio UGC de Val. La portada reacciona al movimiento del puntero y al desplazamiento. El corazón activa el atardecer.
 
 ## Ejecutar
 
@@ -19,7 +19,7 @@ Para entregar un único archivo que funcione sin conexión, ejecuta `python3 exp
 - `index.html` incluye la estructura, los textos, el álbum y los enlaces de contacto.
 - `style.css` controla la portada, los dos ambientes y las adaptaciones para móvil y movimiento reducido.
 - `foil.js` dibuja el corazón y la estrella en WebGL. Incluye una alternativa SVG.
-- `app.js` contiene el orden de los trabajos, sus títulos, los servicios y los controles.
+- `app.js` contiene el orden de los trabajos, sus títulos, los servicios y los controles. Las reseñas se recorren con flechas, teclado o gestos sobre el mensaje.
 - `media/` contiene el reel de 16 segundos, las diez piezas con sus portadas, las fotos, la música y las fuentes con sus licencias.
 
 ## Pruebas manuales
@@ -28,8 +28,12 @@ Para entregar un único archivo que funcione sin conexión, ejecuta `python3 exp
 2. Desliza el carrusel, prueba las flechas y abre las fotos desde la cuadrícula.
 3. Elige **Quiero algo así** desde una pieza, completa la solicitud y comprueba que el mensaje conserva el título correcto.
 4. Comprueba la portada en móvil, con movimiento reducido y sin WebGL.
+5. Recorre las seis reseñas y abre las capturas originales. Comprueba también el ciclo de la última a la primera.
+6. En una cotización, modifica el mensaje y comprueba los enlaces de WhatsApp y correo antes de abrirlos.
 
-La cotización solo prepara texto en el navegador. La persona que consulta decide si quiere enviarlo.
+La cotización prepara texto localmente. Al pulsar WhatsApp o correo, el navegador abre la aplicación elegida con el borrador. El visitante confirma el envío en esa aplicación. El formulario no almacena datos en un servidor. Los enlaces directos del pie y del inicio de la cotización abren cada canal sin un borrador.
+
+La biografía de Val se conserva íntegra y está en `#val`. Las seis reseñas usan fragmentos de los mensajes originales, disponibles en `media/resena-1.jpg` a `media/resena-6.jpg`. La segunda captura se interrumpe a mitad de frase. Los puntos suspensivos marcan el recorte. El proceso en `#proceso` es una propuesta de cinco pasos y se puede ajustar con Val. El número usa el prefijo de Colombia (+57) y el teléfono publicado en el portafolio.
 
 ## Material
 
